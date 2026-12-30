@@ -1,0 +1,286 @@
+oidc-provider NOTICE: default ttl.ClientCredentials function called, you SHOULD change it in order to define the expiration for ClientCredentials artifacts.
+oidc-provider NOTICE: default ttl.Interaction function called, you SHOULD change it in order to define the expiration for Interaction artifacts.
+oidc-provider NOTICE: default ttl.Session function called, you SHOULD change it in order to define the expiration for Session artifacts.
+oidc-provider NOTICE: default ttl.Grant function called, you SHOULD change it in order to define the expiration for Grant artifacts.
+oidc-provider NOTICE: default ttl.AccessToken function called, you SHOULD change it in order to define the expiration for AccessToken artifacts.
+oidc-provider NOTICE: default ttl.IdToken function called, you SHOULD change it in order to define the expiration for IdToken artifacts.
+{
+  "library": "oidc-provider@9.16.4",
+  "jose": "6.3.1",
+  "node": "v24.24.0",
+  "runs": [
+    {
+      "run": 1,
+      "cases": [
+        {
+          "id": "LAB-NATIVE-01",
+          "layer": "native",
+          "result": {
+            "status": 200,
+            "signatureVerified": true,
+            "iss": "http://127.0.0.1:43999",
+            "sub": "https://client.example.invalid/metadata.json",
+            "client_id": "https://client.example.invalid/metadata.json",
+            "scope": "lab:read"
+          }
+        },
+        {
+          "id": "LAB-CIMD-01",
+          "layer": "native + fixture hook",
+          "result": {
+            "status": 200,
+            "signatureVerified": true,
+            "iss": "http://127.0.0.1:43999",
+            "sub": "synthetic-delegating-user",
+            "client_id": "https://client.example.invalid/metadata.json",
+            "act": {
+              "iss": "http://127.0.0.1:43999",
+              "sub": "https://client.example.invalid/metadata.json"
+            },
+            "scope": "lab:read"
+          }
+        },
+        {
+          "id": "LAB-CIMD-02",
+          "layer": "native + fixture hook",
+          "result": {
+            "status": 200,
+            "signatureVerified": true,
+            "iss": "http://127.0.0.1:44781",
+            "sub": "synthetic-delegating-user",
+            "client_id": "https://client.example.invalid/metadata.json",
+            "act": {
+              "iss": "http://127.0.0.1:44781",
+              "sub": "https://client.example.invalid/metadata.json"
+            },
+            "scope": "lab:read"
+          },
+          "differentIssuerSameClient": true
+        },
+        {
+          "id": "LAB-POLICY-01",
+          "layer": "native + fixture hook",
+          "result": {
+            "status": 200,
+            "signatureVerified": true,
+            "iss": "http://127.0.0.1:45139",
+            "sub": "synthetic-delegating-user",
+            "client_id": "https://client.example.invalid/metadata.json",
+            "scope": "lab:read"
+          }
+        }
+      ],
+      "servers": [
+        {
+          "label": "AS-A",
+          "issuer": "http://127.0.0.1:43999",
+          "metadataFetches": 1,
+          "nativeCimdClients": 5,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "AS-B",
+          "issuer": "http://127.0.0.1:44781",
+          "metadataFetches": 1,
+          "nativeCimdClients": 4,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "AS-no-basis",
+          "issuer": "http://127.0.0.1:45139",
+          "metadataFetches": 1,
+          "nativeCimdClients": 4,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "cases": [
+        {
+          "id": "LAB-NATIVE-01",
+          "layer": "native",
+          "result": {
+            "status": 200,
+            "signatureVerified": true,
+            "iss": "http://127.0.0.1:40839",
+            "sub": "https://client.example.invalid/metadata.json",
+            "client_id": "https://client.example.invalid/metadata.json",
+            "scope": "lab:read"
+          }
+        },
+        {
+          "id": "LAB-CIMD-01",
+          "layer": "native + fixture hook",
+          "result": {
+            "status": 200,
+            "signatureVerified": true,
+            "iss": "http://127.0.0.1:40839",
+            "sub": "synthetic-delegating-user",
+            "client_id": "https://client.example.invalid/metadata.json",
+            "act": {
+              "iss": "http://127.0.0.1:40839",
+              "sub": "https://client.example.invalid/metadata.json"
+            },
+            "scope": "lab:read"
+          }
+        },
+        {
+          "id": "LAB-CIMD-02",
+          "layer": "native + fixture hook",
+          "result": {
+            "status": 200,
+            "signatureVerified": true,
+            "iss": "http://127.0.0.1:33407",
+            "sub": "synthetic-delegating-user",
+            "client_id": "https://client.example.invalid/metadata.json",
+            "act": {
+              "iss": "http://127.0.0.1:33407",
+              "sub": "https://client.example.invalid/metadata.json"
+            },
+            "scope": "lab:read"
+          },
+          "differentIssuerSameClient": true
+        },
+        {
+          "id": "LAB-POLICY-01",
+          "layer": "native + fixture hook",
+          "result": {
+            "status": 200,
+            "signatureVerified": true,
+            "iss": "http://127.0.0.1:43421",
+            "sub": "synthetic-delegating-user",
+            "client_id": "https://client.example.invalid/metadata.json",
+            "scope": "lab:read"
+          }
+        }
+      ],
+      "servers": [
+        {
+          "label": "AS-A",
+          "issuer": "http://127.0.0.1:40839",
+          "metadataFetches": 1,
+          "nativeCimdClients": 5,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "AS-B",
+          "issuer": "http://127.0.0.1:33407",
+          "metadataFetches": 1,
+          "nativeCimdClients": 4,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "AS-no-basis",
+          "issuer": "http://127.0.0.1:43421",
+          "metadataFetches": 1,
+          "nativeCimdClients": 4,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "cases": [
+        {
+          "id": "LAB-NATIVE-01",
+          "layer": "native",
+          "result": {
+            "status": 200,
+            "signatureVerified": true,
+            "iss": "http://127.0.0.1:38919",
+            "sub": "https://client.example.invalid/metadata.json",
+            "client_id": "https://client.example.invalid/metadata.json",
+            "scope": "lab:read"
+          }
+        },
+        {
+          "id": "LAB-CIMD-01",
+          "layer": "native + fixture hook",
+          "result": {
+            "status": 200,
+            "signatureVerified": true,
+            "iss": "http://127.0.0.1:38919",
+            "sub": "synthetic-delegating-user",
+            "client_id": "https://client.example.invalid/metadata.json",
+            "act": {
+              "iss": "http://127.0.0.1:38919",
+              "sub": "https://client.example.invalid/metadata.json"
+            },
+            "scope": "lab:read"
+          }
+        },
+        {
+          "id": "LAB-CIMD-02",
+          "layer": "native + fixture hook",
+          "result": {
+            "status": 200,
+            "signatureVerified": true,
+            "iss": "http://127.0.0.1:37331",
+            "sub": "synthetic-delegating-user",
+            "client_id": "https://client.example.invalid/metadata.json",
+            "act": {
+              "iss": "http://127.0.0.1:37331",
+              "sub": "https://client.example.invalid/metadata.json"
+            },
+            "scope": "lab:read"
+          },
+          "differentIssuerSameClient": true
+        },
+        {
+          "id": "LAB-POLICY-01",
+          "layer": "native + fixture hook",
+          "result": {
+            "status": 200,
+            "signatureVerified": true,
+            "iss": "http://127.0.0.1:36231",
+            "sub": "synthetic-delegating-user",
+            "client_id": "https://client.example.invalid/metadata.json",
+            "scope": "lab:read"
+          }
+        }
+      ],
+      "servers": [
+        {
+          "label": "AS-A",
+          "issuer": "http://127.0.0.1:38919",
+          "metadataFetches": 1,
+          "nativeCimdClients": 5,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "AS-B",
+          "issuer": "http://127.0.0.1:37331",
+          "metadataFetches": 1,
+          "nativeCimdClients": 4,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "AS-no-basis",
+          "issuer": "http://127.0.0.1:36231",
+          "metadataFetches": 1,
+          "nativeCimdClients": 4,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        }
+      ]
+    }
+  ]
+}

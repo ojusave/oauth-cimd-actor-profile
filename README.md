@@ -33,3 +33,7 @@ All identities, keys and authorization state are fictional test fixtures. The dr
 - [SHA256SUMS.txt](SHA256SUMS.txt): hashes of the published files.
 
 The proposal is under discussion. No working-group adoption, independent verification, or APS conformance is asserted.
+
+## Follow-up comparison
+
+The [direct versus AS-scoped CIMD identity experiment](identity-model/README.md) compares the two proposed identity models and separates actor identity from token issuer trust, delegation basis and authorized operation. It includes the source, captured results, updated spec patch and exact limitations. The original baseline remains pinned at the commit linked above.

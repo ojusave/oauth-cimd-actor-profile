@@ -1,0 +1,1155 @@
+oidc-provider NOTICE: default ttl.Interaction function called, you SHOULD change it in order to define the expiration for Interaction artifacts.
+oidc-provider NOTICE: default ttl.Session function called, you SHOULD change it in order to define the expiration for Session artifacts.
+oidc-provider NOTICE: default ttl.Grant function called, you SHOULD change it in order to define the expiration for Grant artifacts.
+oidc-provider NOTICE: default ttl.AccessToken function called, you SHOULD change it in order to define the expiration for AccessToken artifacts.
+oidc-provider NOTICE: default ttl.IdToken function called, you SHOULD change it in order to define the expiration for IdToken artifacts.
+oidc-provider NOTICE: default ttl.ClientCredentials function called, you SHOULD change it in order to define the expiration for ClientCredentials artifacts.
+{
+  "library": "oidc-provider@9.16.4",
+  "jose": "6.3.1",
+  "node": "v24.24.0",
+  "labels": {
+    "direct": "CIMD URL namespace and identifier (Karl proposal)",
+    "as-scoped": "AS issuer namespace and CIMD URL (original comparison)"
+  },
+  "scope": "local synthetic authorized flows and illustrative receiver policy only",
+  "runs": [
+    {
+      "run": 1,
+      "issuance": [
+        {
+          "case": "direct-delegated-A",
+          "mode": "direct",
+          "server": "direct-A",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:43509",
+          "sub": "synthetic-delegating-user",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "act": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read"
+        },
+        {
+          "case": "direct-delegated-B",
+          "mode": "direct",
+          "server": "direct-B",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:38833",
+          "sub": "synthetic-delegating-user",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "act": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read"
+        },
+        {
+          "case": "direct-no-basis",
+          "mode": "direct",
+          "server": "direct-no-basis",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:40115",
+          "sub": "synthetic-delegating-user",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "scope": "lab:read"
+        },
+        {
+          "case": "direct-different-authorized-operation",
+          "mode": "direct",
+          "server": "direct-other-scope",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:40821",
+          "sub": "synthetic-delegating-user",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "act": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:status"
+        },
+        {
+          "case": "direct-client-credentials-control",
+          "mode": "direct",
+          "server": "direct-A",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:43509",
+          "sub": "https://client.example.invalid/metadata.json",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "scope": "lab:read"
+        },
+        {
+          "case": "as-scoped-delegated-A",
+          "mode": "as-scoped",
+          "server": "as-scoped-A",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:34511",
+          "sub": "synthetic-delegating-user",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "act": {
+            "iss": "http://127.0.0.1:34511",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read"
+        },
+        {
+          "case": "as-scoped-delegated-B",
+          "mode": "as-scoped",
+          "server": "as-scoped-B",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:37705",
+          "sub": "synthetic-delegating-user",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "act": {
+            "iss": "http://127.0.0.1:37705",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read"
+        },
+        {
+          "case": "as-scoped-no-basis",
+          "mode": "as-scoped",
+          "server": "as-scoped-no-basis",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:46351",
+          "sub": "synthetic-delegating-user",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "scope": "lab:read"
+        },
+        {
+          "case": "as-scoped-different-authorized-operation",
+          "mode": "as-scoped",
+          "server": "as-scoped-other-scope",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:34473",
+          "sub": "synthetic-delegating-user",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "act": {
+            "iss": "http://127.0.0.1:34473",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:status"
+        },
+        {
+          "case": "as-scoped-client-credentials-control",
+          "mode": "as-scoped",
+          "server": "as-scoped-A",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:34511",
+          "sub": "https://client.example.invalid/metadata.json",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "scope": "lab:read"
+        }
+      ],
+      "comparisons": [
+        {
+          "mode": "direct",
+          "tokenIssuersDistinct": true,
+          "actorPairsEqual": true
+        },
+        {
+          "mode": "as-scoped",
+          "tokenIssuersDistinct": true,
+          "actorPairsEqual": false
+        }
+      ],
+      "receiver": [
+        {
+          "mode": "direct",
+          "case": "both-trusted",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          }
+        },
+        {
+          "mode": "direct",
+          "case": "B-no-delegation-trust",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not accepted",
+            "reason": "issuer not trusted for delegation"
+          }
+        },
+        {
+          "mode": "direct",
+          "case": "B-no-identity-trust",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not accepted",
+            "reason": "issuer not trusted for actor namespace"
+          }
+        },
+        {
+          "mode": "direct",
+          "case": "B-no-token-issuer-trust",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not accepted",
+            "reason": "issuer not configured"
+          }
+        },
+        {
+          "mode": "direct",
+          "case": "both-trusted-only-A-has-basis",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not a delegated request",
+            "reason": "no actor claim"
+          }
+        },
+        {
+          "mode": "direct",
+          "case": "both-trusted-different-authorized-operation",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not accepted",
+            "reason": "operation not in token scope"
+          }
+        },
+        {
+          "mode": "as-scoped",
+          "case": "both-trusted",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          }
+        },
+        {
+          "mode": "as-scoped",
+          "case": "B-no-delegation-trust",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not accepted",
+            "reason": "issuer not trusted for delegation"
+          }
+        },
+        {
+          "mode": "as-scoped",
+          "case": "B-no-identity-trust",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not accepted",
+            "reason": "issuer not trusted for actor namespace"
+          }
+        },
+        {
+          "mode": "as-scoped",
+          "case": "B-no-token-issuer-trust",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not accepted",
+            "reason": "issuer not configured"
+          }
+        },
+        {
+          "mode": "as-scoped",
+          "case": "both-trusted-only-A-has-basis",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not a delegated request",
+            "reason": "no actor claim"
+          }
+        },
+        {
+          "mode": "as-scoped",
+          "case": "both-trusted-different-authorized-operation",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not accepted",
+            "reason": "operation not in token scope"
+          }
+        }
+      ],
+      "servers": [
+        {
+          "label": "direct-A",
+          "mode": "direct",
+          "issuer": "http://127.0.0.1:43509",
+          "metadataFetches": 1,
+          "nativeCimdClients": 5,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "direct-B",
+          "mode": "direct",
+          "issuer": "http://127.0.0.1:38833",
+          "metadataFetches": 1,
+          "nativeCimdClients": 4,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "direct-no-basis",
+          "mode": "direct",
+          "issuer": "http://127.0.0.1:40115",
+          "metadataFetches": 1,
+          "nativeCimdClients": 4,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "direct-other-scope",
+          "mode": "direct",
+          "issuer": "http://127.0.0.1:40821",
+          "metadataFetches": 1,
+          "nativeCimdClients": 4,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "as-scoped-A",
+          "mode": "as-scoped",
+          "issuer": "http://127.0.0.1:34511",
+          "metadataFetches": 1,
+          "nativeCimdClients": 5,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "as-scoped-B",
+          "mode": "as-scoped",
+          "issuer": "http://127.0.0.1:37705",
+          "metadataFetches": 1,
+          "nativeCimdClients": 4,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "as-scoped-no-basis",
+          "mode": "as-scoped",
+          "issuer": "http://127.0.0.1:46351",
+          "metadataFetches": 1,
+          "nativeCimdClients": 4,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "as-scoped-other-scope",
+          "mode": "as-scoped",
+          "issuer": "http://127.0.0.1:34473",
+          "metadataFetches": 1,
+          "nativeCimdClients": 4,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "issuance": [
+        {
+          "case": "direct-delegated-A",
+          "mode": "direct",
+          "server": "direct-A",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:45225",
+          "sub": "synthetic-delegating-user",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "act": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read"
+        },
+        {
+          "case": "direct-delegated-B",
+          "mode": "direct",
+          "server": "direct-B",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:34869",
+          "sub": "synthetic-delegating-user",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "act": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read"
+        },
+        {
+          "case": "direct-no-basis",
+          "mode": "direct",
+          "server": "direct-no-basis",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:41037",
+          "sub": "synthetic-delegating-user",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "scope": "lab:read"
+        },
+        {
+          "case": "direct-different-authorized-operation",
+          "mode": "direct",
+          "server": "direct-other-scope",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:42685",
+          "sub": "synthetic-delegating-user",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "act": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:status"
+        },
+        {
+          "case": "direct-client-credentials-control",
+          "mode": "direct",
+          "server": "direct-A",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:45225",
+          "sub": "https://client.example.invalid/metadata.json",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "scope": "lab:read"
+        },
+        {
+          "case": "as-scoped-delegated-A",
+          "mode": "as-scoped",
+          "server": "as-scoped-A",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:38769",
+          "sub": "synthetic-delegating-user",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "act": {
+            "iss": "http://127.0.0.1:38769",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read"
+        },
+        {
+          "case": "as-scoped-delegated-B",
+          "mode": "as-scoped",
+          "server": "as-scoped-B",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:40657",
+          "sub": "synthetic-delegating-user",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "act": {
+            "iss": "http://127.0.0.1:40657",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read"
+        },
+        {
+          "case": "as-scoped-no-basis",
+          "mode": "as-scoped",
+          "server": "as-scoped-no-basis",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:42799",
+          "sub": "synthetic-delegating-user",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "scope": "lab:read"
+        },
+        {
+          "case": "as-scoped-different-authorized-operation",
+          "mode": "as-scoped",
+          "server": "as-scoped-other-scope",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:46255",
+          "sub": "synthetic-delegating-user",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "act": {
+            "iss": "http://127.0.0.1:46255",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:status"
+        },
+        {
+          "case": "as-scoped-client-credentials-control",
+          "mode": "as-scoped",
+          "server": "as-scoped-A",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:38769",
+          "sub": "https://client.example.invalid/metadata.json",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "scope": "lab:read"
+        }
+      ],
+      "comparisons": [
+        {
+          "mode": "direct",
+          "tokenIssuersDistinct": true,
+          "actorPairsEqual": true
+        },
+        {
+          "mode": "as-scoped",
+          "tokenIssuersDistinct": true,
+          "actorPairsEqual": false
+        }
+      ],
+      "receiver": [
+        {
+          "mode": "direct",
+          "case": "both-trusted",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          }
+        },
+        {
+          "mode": "direct",
+          "case": "B-no-delegation-trust",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not accepted",
+            "reason": "issuer not trusted for delegation"
+          }
+        },
+        {
+          "mode": "direct",
+          "case": "B-no-identity-trust",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not accepted",
+            "reason": "issuer not trusted for actor namespace"
+          }
+        },
+        {
+          "mode": "direct",
+          "case": "B-no-token-issuer-trust",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not accepted",
+            "reason": "issuer not configured"
+          }
+        },
+        {
+          "mode": "direct",
+          "case": "both-trusted-only-A-has-basis",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not a delegated request",
+            "reason": "no actor claim"
+          }
+        },
+        {
+          "mode": "direct",
+          "case": "both-trusted-different-authorized-operation",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not accepted",
+            "reason": "operation not in token scope"
+          }
+        },
+        {
+          "mode": "as-scoped",
+          "case": "both-trusted",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          }
+        },
+        {
+          "mode": "as-scoped",
+          "case": "B-no-delegation-trust",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not accepted",
+            "reason": "issuer not trusted for delegation"
+          }
+        },
+        {
+          "mode": "as-scoped",
+          "case": "B-no-identity-trust",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not accepted",
+            "reason": "issuer not trusted for actor namespace"
+          }
+        },
+        {
+          "mode": "as-scoped",
+          "case": "B-no-token-issuer-trust",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not accepted",
+            "reason": "issuer not configured"
+          }
+        },
+        {
+          "mode": "as-scoped",
+          "case": "both-trusted-only-A-has-basis",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not a delegated request",
+            "reason": "no actor claim"
+          }
+        },
+        {
+          "mode": "as-scoped",
+          "case": "both-trusted-different-authorized-operation",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not accepted",
+            "reason": "operation not in token scope"
+          }
+        }
+      ],
+      "servers": [
+        {
+          "label": "direct-A",
+          "mode": "direct",
+          "issuer": "http://127.0.0.1:45225",
+          "metadataFetches": 1,
+          "nativeCimdClients": 5,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "direct-B",
+          "mode": "direct",
+          "issuer": "http://127.0.0.1:34869",
+          "metadataFetches": 1,
+          "nativeCimdClients": 4,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "direct-no-basis",
+          "mode": "direct",
+          "issuer": "http://127.0.0.1:41037",
+          "metadataFetches": 1,
+          "nativeCimdClients": 4,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "direct-other-scope",
+          "mode": "direct",
+          "issuer": "http://127.0.0.1:42685",
+          "metadataFetches": 1,
+          "nativeCimdClients": 4,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "as-scoped-A",
+          "mode": "as-scoped",
+          "issuer": "http://127.0.0.1:38769",
+          "metadataFetches": 1,
+          "nativeCimdClients": 5,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "as-scoped-B",
+          "mode": "as-scoped",
+          "issuer": "http://127.0.0.1:40657",
+          "metadataFetches": 1,
+          "nativeCimdClients": 4,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "as-scoped-no-basis",
+          "mode": "as-scoped",
+          "issuer": "http://127.0.0.1:42799",
+          "metadataFetches": 1,
+          "nativeCimdClients": 4,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "as-scoped-other-scope",
+          "mode": "as-scoped",
+          "issuer": "http://127.0.0.1:46255",
+          "metadataFetches": 1,
+          "nativeCimdClients": 4,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "issuance": [
+        {
+          "case": "direct-delegated-A",
+          "mode": "direct",
+          "server": "direct-A",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:33973",
+          "sub": "synthetic-delegating-user",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "act": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read"
+        },
+        {
+          "case": "direct-delegated-B",
+          "mode": "direct",
+          "server": "direct-B",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:45137",
+          "sub": "synthetic-delegating-user",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "act": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read"
+        },
+        {
+          "case": "direct-no-basis",
+          "mode": "direct",
+          "server": "direct-no-basis",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:35055",
+          "sub": "synthetic-delegating-user",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "scope": "lab:read"
+        },
+        {
+          "case": "direct-different-authorized-operation",
+          "mode": "direct",
+          "server": "direct-other-scope",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:45775",
+          "sub": "synthetic-delegating-user",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "act": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:status"
+        },
+        {
+          "case": "direct-client-credentials-control",
+          "mode": "direct",
+          "server": "direct-A",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:33973",
+          "sub": "https://client.example.invalid/metadata.json",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "scope": "lab:read"
+        },
+        {
+          "case": "as-scoped-delegated-A",
+          "mode": "as-scoped",
+          "server": "as-scoped-A",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:38509",
+          "sub": "synthetic-delegating-user",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "act": {
+            "iss": "http://127.0.0.1:38509",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read"
+        },
+        {
+          "case": "as-scoped-delegated-B",
+          "mode": "as-scoped",
+          "server": "as-scoped-B",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:37749",
+          "sub": "synthetic-delegating-user",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "act": {
+            "iss": "http://127.0.0.1:37749",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read"
+        },
+        {
+          "case": "as-scoped-no-basis",
+          "mode": "as-scoped",
+          "server": "as-scoped-no-basis",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:46071",
+          "sub": "synthetic-delegating-user",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "scope": "lab:read"
+        },
+        {
+          "case": "as-scoped-different-authorized-operation",
+          "mode": "as-scoped",
+          "server": "as-scoped-other-scope",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:32853",
+          "sub": "synthetic-delegating-user",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "act": {
+            "iss": "http://127.0.0.1:32853",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:status"
+        },
+        {
+          "case": "as-scoped-client-credentials-control",
+          "mode": "as-scoped",
+          "server": "as-scoped-A",
+          "status": 200,
+          "signatureVerified": true,
+          "iss": "http://127.0.0.1:38509",
+          "sub": "https://client.example.invalid/metadata.json",
+          "client_id": "https://client.example.invalid/metadata.json",
+          "scope": "lab:read"
+        }
+      ],
+      "comparisons": [
+        {
+          "mode": "direct",
+          "tokenIssuersDistinct": true,
+          "actorPairsEqual": true
+        },
+        {
+          "mode": "as-scoped",
+          "tokenIssuersDistinct": true,
+          "actorPairsEqual": false
+        }
+      ],
+      "receiver": [
+        {
+          "mode": "direct",
+          "case": "both-trusted",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          }
+        },
+        {
+          "mode": "direct",
+          "case": "B-no-delegation-trust",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not accepted",
+            "reason": "issuer not trusted for delegation"
+          }
+        },
+        {
+          "mode": "direct",
+          "case": "B-no-identity-trust",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not accepted",
+            "reason": "issuer not trusted for actor namespace"
+          }
+        },
+        {
+          "mode": "direct",
+          "case": "B-no-token-issuer-trust",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not accepted",
+            "reason": "issuer not configured"
+          }
+        },
+        {
+          "mode": "direct",
+          "case": "both-trusted-only-A-has-basis",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not a delegated request",
+            "reason": "no actor claim"
+          }
+        },
+        {
+          "mode": "direct",
+          "case": "both-trusted-different-authorized-operation",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not accepted",
+            "reason": "operation not in token scope"
+          }
+        },
+        {
+          "mode": "as-scoped",
+          "case": "both-trusted",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          }
+        },
+        {
+          "mode": "as-scoped",
+          "case": "B-no-delegation-trust",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not accepted",
+            "reason": "issuer not trusted for delegation"
+          }
+        },
+        {
+          "mode": "as-scoped",
+          "case": "B-no-identity-trust",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not accepted",
+            "reason": "issuer not trusted for actor namespace"
+          }
+        },
+        {
+          "mode": "as-scoped",
+          "case": "B-no-token-issuer-trust",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not accepted",
+            "reason": "issuer not configured"
+          }
+        },
+        {
+          "mode": "as-scoped",
+          "case": "both-trusted-only-A-has-basis",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not a delegated request",
+            "reason": "no actor claim"
+          }
+        },
+        {
+          "mode": "as-scoped",
+          "case": "both-trusted-different-authorized-operation",
+          "A": {
+            "outcome": "accepted",
+            "reason": "issuer, actor namespace and delegation separately accepted"
+          },
+          "B": {
+            "outcome": "not accepted",
+            "reason": "operation not in token scope"
+          }
+        }
+      ],
+      "servers": [
+        {
+          "label": "direct-A",
+          "mode": "direct",
+          "issuer": "http://127.0.0.1:33973",
+          "metadataFetches": 1,
+          "nativeCimdClients": 5,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "direct-B",
+          "mode": "direct",
+          "issuer": "http://127.0.0.1:45137",
+          "metadataFetches": 1,
+          "nativeCimdClients": 4,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "direct-no-basis",
+          "mode": "direct",
+          "issuer": "http://127.0.0.1:35055",
+          "metadataFetches": 1,
+          "nativeCimdClients": 4,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "direct-other-scope",
+          "mode": "direct",
+          "issuer": "http://127.0.0.1:45775",
+          "metadataFetches": 1,
+          "nativeCimdClients": 4,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "as-scoped-A",
+          "mode": "as-scoped",
+          "issuer": "http://127.0.0.1:38509",
+          "metadataFetches": 1,
+          "nativeCimdClients": 5,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "as-scoped-B",
+          "mode": "as-scoped",
+          "issuer": "http://127.0.0.1:37749",
+          "metadataFetches": 1,
+          "nativeCimdClients": 4,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "as-scoped-no-basis",
+          "mode": "as-scoped",
+          "issuer": "http://127.0.0.1:46071",
+          "metadataFetches": 1,
+          "nativeCimdClients": 4,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        },
+        {
+          "label": "as-scoped-other-scope",
+          "mode": "as-scoped",
+          "issuer": "http://127.0.0.1:32853",
+          "metadataFetches": 1,
+          "nativeCimdClients": 4,
+          "actorClaimHookCalls": 1,
+          "fixtureLogin": 1,
+          "fixtureConsent": 1
+        }
+      ]
+    }
+  ]
+}
