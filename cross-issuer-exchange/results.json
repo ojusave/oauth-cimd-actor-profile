@@ -1,0 +1,735 @@
+{
+  "library": "oidc-provider@9.16.4",
+  "jose": "6.3.1",
+  "node": "v24.24.0",
+  "limits": "Synthetic loopback ASs; native CIMD resolution, authorization code, PKCE, client authentication, refresh, signing; custom Actor Profile and token exchange policy; not independent validation or a native token exchange implementation.",
+  "runs": [
+    {
+      "repetition": 1,
+      "cases": [
+        {
+          "case": "A input",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:35833",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read",
+          "refreshIssued": false,
+          "clientAssertionSent": true
+        },
+        {
+          "case": "B input",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:32953",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:status",
+          "refreshIssued": false,
+          "clientAssertionSent": true
+        },
+        {
+          "case": "A exchange lab:read",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:35123",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read",
+          "refreshIssued": false,
+          "clientAssertionSent": true,
+          "sourceIssuer": "http://127.0.0.1:35833"
+        },
+        {
+          "case": "B exchange lab:status",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:35123",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:status",
+          "refreshIssued": false,
+          "clientAssertionSent": true,
+          "sourceIssuer": "http://127.0.0.1:32953"
+        },
+        {
+          "case": "A exchange lab:status",
+          "status": 400,
+          "error": "invalid_scope",
+          "accessTokenIssued": false,
+          "sourceIssuer": "http://127.0.0.1:35833"
+        },
+        {
+          "case": "B exchange lab:read",
+          "status": 400,
+          "error": "invalid_scope",
+          "accessTokenIssued": false,
+          "sourceIssuer": "http://127.0.0.1:32953"
+        },
+        {
+          "case": "public client with independent delegation",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:38305",
+          "subject": "synthetic-subject",
+          "client": "https://public-client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "https://public-client.example.invalid/metadata.json",
+            "sub": "https://public-client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read",
+          "refreshIssued": false,
+          "clientAssertionSent": false
+        },
+        {
+          "case": "public client without independent delegation",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:41539",
+          "subject": "synthetic-subject",
+          "client": "https://public-client.example.invalid/metadata.json",
+          "actor": null,
+          "scope": "lab:read",
+          "refreshIssued": false,
+          "clientAssertionSent": false
+        },
+        {
+          "case": "old grant",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:40235",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "http://127.0.0.1:40235",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read",
+          "refreshIssued": true,
+          "clientAssertionSent": true
+        },
+        {
+          "case": "old grant refresh after policy change",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:40235",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "http://127.0.0.1:40235",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read",
+          "refreshIssued": true,
+          "clientAssertionSent": true
+        },
+        {
+          "case": "fresh grant after policy change",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:40235",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read",
+          "refreshIssued": true,
+          "clientAssertionSent": true
+        }
+      ],
+      "exchangeAudit": [
+        {
+          "source": "A",
+          "sourceIssuer": "http://127.0.0.1:35833",
+          "inputScope": "lab:read",
+          "requestedScope": "lab:read",
+          "permitted": true
+        },
+        {
+          "source": "B",
+          "sourceIssuer": "http://127.0.0.1:32953",
+          "inputScope": "lab:status",
+          "requestedScope": "lab:status",
+          "permitted": true
+        },
+        {
+          "source": "A",
+          "sourceIssuer": "http://127.0.0.1:35833",
+          "inputScope": "lab:read",
+          "requestedScope": "lab:status",
+          "permitted": false
+        },
+        {
+          "source": "B",
+          "sourceIssuer": "http://127.0.0.1:32953",
+          "inputScope": "lab:status",
+          "requestedScope": "lab:read",
+          "permitted": false
+        }
+      ],
+      "providers": [
+        {
+          "label": "A",
+          "counts": {
+            "metadataFetches": 1,
+            "cimdAccepted": 4,
+            "consents": 1,
+            "exchangeEntries": 0
+          }
+        },
+        {
+          "label": "B",
+          "counts": {
+            "metadataFetches": 1,
+            "cimdAccepted": 4,
+            "consents": 1,
+            "exchangeEntries": 0
+          }
+        },
+        {
+          "label": "exchange",
+          "counts": {
+            "metadataFetches": 1,
+            "cimdAccepted": 4,
+            "consents": 0,
+            "exchangeEntries": 4
+          }
+        },
+        {
+          "label": "public-true",
+          "counts": {
+            "metadataFetches": 1,
+            "cimdAccepted": 4,
+            "consents": 1,
+            "exchangeEntries": 0
+          }
+        },
+        {
+          "label": "public-false",
+          "counts": {
+            "metadataFetches": 1,
+            "cimdAccepted": 4,
+            "consents": 1,
+            "exchangeEntries": 0
+          }
+        },
+        {
+          "label": "migration",
+          "counts": {
+            "metadataFetches": 1,
+            "cimdAccepted": 9,
+            "consents": 2,
+            "exchangeEntries": 0
+          }
+        }
+      ]
+    },
+    {
+      "repetition": 2,
+      "cases": [
+        {
+          "case": "A input",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:37661",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read",
+          "refreshIssued": false,
+          "clientAssertionSent": true
+        },
+        {
+          "case": "B input",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:46879",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:status",
+          "refreshIssued": false,
+          "clientAssertionSent": true
+        },
+        {
+          "case": "A exchange lab:read",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:42001",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read",
+          "refreshIssued": false,
+          "clientAssertionSent": true,
+          "sourceIssuer": "http://127.0.0.1:37661"
+        },
+        {
+          "case": "B exchange lab:status",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:42001",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:status",
+          "refreshIssued": false,
+          "clientAssertionSent": true,
+          "sourceIssuer": "http://127.0.0.1:46879"
+        },
+        {
+          "case": "A exchange lab:status",
+          "status": 400,
+          "error": "invalid_scope",
+          "accessTokenIssued": false,
+          "sourceIssuer": "http://127.0.0.1:37661"
+        },
+        {
+          "case": "B exchange lab:read",
+          "status": 400,
+          "error": "invalid_scope",
+          "accessTokenIssued": false,
+          "sourceIssuer": "http://127.0.0.1:46879"
+        },
+        {
+          "case": "public client with independent delegation",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:36613",
+          "subject": "synthetic-subject",
+          "client": "https://public-client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "https://public-client.example.invalid/metadata.json",
+            "sub": "https://public-client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read",
+          "refreshIssued": false,
+          "clientAssertionSent": false
+        },
+        {
+          "case": "public client without independent delegation",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:42107",
+          "subject": "synthetic-subject",
+          "client": "https://public-client.example.invalid/metadata.json",
+          "actor": null,
+          "scope": "lab:read",
+          "refreshIssued": false,
+          "clientAssertionSent": false
+        },
+        {
+          "case": "old grant",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:34855",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "http://127.0.0.1:34855",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read",
+          "refreshIssued": true,
+          "clientAssertionSent": true
+        },
+        {
+          "case": "old grant refresh after policy change",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:34855",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "http://127.0.0.1:34855",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read",
+          "refreshIssued": true,
+          "clientAssertionSent": true
+        },
+        {
+          "case": "fresh grant after policy change",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:34855",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read",
+          "refreshIssued": true,
+          "clientAssertionSent": true
+        }
+      ],
+      "exchangeAudit": [
+        {
+          "source": "A",
+          "sourceIssuer": "http://127.0.0.1:37661",
+          "inputScope": "lab:read",
+          "requestedScope": "lab:read",
+          "permitted": true
+        },
+        {
+          "source": "B",
+          "sourceIssuer": "http://127.0.0.1:46879",
+          "inputScope": "lab:status",
+          "requestedScope": "lab:status",
+          "permitted": true
+        },
+        {
+          "source": "A",
+          "sourceIssuer": "http://127.0.0.1:37661",
+          "inputScope": "lab:read",
+          "requestedScope": "lab:status",
+          "permitted": false
+        },
+        {
+          "source": "B",
+          "sourceIssuer": "http://127.0.0.1:46879",
+          "inputScope": "lab:status",
+          "requestedScope": "lab:read",
+          "permitted": false
+        }
+      ],
+      "providers": [
+        {
+          "label": "A",
+          "counts": {
+            "metadataFetches": 1,
+            "cimdAccepted": 4,
+            "consents": 1,
+            "exchangeEntries": 0
+          }
+        },
+        {
+          "label": "B",
+          "counts": {
+            "metadataFetches": 1,
+            "cimdAccepted": 4,
+            "consents": 1,
+            "exchangeEntries": 0
+          }
+        },
+        {
+          "label": "exchange",
+          "counts": {
+            "metadataFetches": 1,
+            "cimdAccepted": 4,
+            "consents": 0,
+            "exchangeEntries": 4
+          }
+        },
+        {
+          "label": "public-true",
+          "counts": {
+            "metadataFetches": 1,
+            "cimdAccepted": 4,
+            "consents": 1,
+            "exchangeEntries": 0
+          }
+        },
+        {
+          "label": "public-false",
+          "counts": {
+            "metadataFetches": 1,
+            "cimdAccepted": 4,
+            "consents": 1,
+            "exchangeEntries": 0
+          }
+        },
+        {
+          "label": "migration",
+          "counts": {
+            "metadataFetches": 1,
+            "cimdAccepted": 9,
+            "consents": 2,
+            "exchangeEntries": 0
+          }
+        }
+      ]
+    },
+    {
+      "repetition": 3,
+      "cases": [
+        {
+          "case": "A input",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:34787",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read",
+          "refreshIssued": false,
+          "clientAssertionSent": true
+        },
+        {
+          "case": "B input",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:40129",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:status",
+          "refreshIssued": false,
+          "clientAssertionSent": true
+        },
+        {
+          "case": "A exchange lab:read",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:42165",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read",
+          "refreshIssued": false,
+          "clientAssertionSent": true,
+          "sourceIssuer": "http://127.0.0.1:34787"
+        },
+        {
+          "case": "B exchange lab:status",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:42165",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:status",
+          "refreshIssued": false,
+          "clientAssertionSent": true,
+          "sourceIssuer": "http://127.0.0.1:40129"
+        },
+        {
+          "case": "A exchange lab:status",
+          "status": 400,
+          "error": "invalid_scope",
+          "accessTokenIssued": false,
+          "sourceIssuer": "http://127.0.0.1:34787"
+        },
+        {
+          "case": "B exchange lab:read",
+          "status": 400,
+          "error": "invalid_scope",
+          "accessTokenIssued": false,
+          "sourceIssuer": "http://127.0.0.1:40129"
+        },
+        {
+          "case": "public client with independent delegation",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:33521",
+          "subject": "synthetic-subject",
+          "client": "https://public-client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "https://public-client.example.invalid/metadata.json",
+            "sub": "https://public-client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read",
+          "refreshIssued": false,
+          "clientAssertionSent": false
+        },
+        {
+          "case": "public client without independent delegation",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:46479",
+          "subject": "synthetic-subject",
+          "client": "https://public-client.example.invalid/metadata.json",
+          "actor": null,
+          "scope": "lab:read",
+          "refreshIssued": false,
+          "clientAssertionSent": false
+        },
+        {
+          "case": "old grant",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:36083",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "http://127.0.0.1:36083",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read",
+          "refreshIssued": true,
+          "clientAssertionSent": true
+        },
+        {
+          "case": "old grant refresh after policy change",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:36083",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "http://127.0.0.1:36083",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read",
+          "refreshIssued": true,
+          "clientAssertionSent": true
+        },
+        {
+          "case": "fresh grant after policy change",
+          "status": 200,
+          "signatureVerified": true,
+          "issuer": "http://127.0.0.1:36083",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read",
+          "refreshIssued": true,
+          "clientAssertionSent": true
+        }
+      ],
+      "exchangeAudit": [
+        {
+          "source": "A",
+          "sourceIssuer": "http://127.0.0.1:34787",
+          "inputScope": "lab:read",
+          "requestedScope": "lab:read",
+          "permitted": true
+        },
+        {
+          "source": "B",
+          "sourceIssuer": "http://127.0.0.1:40129",
+          "inputScope": "lab:status",
+          "requestedScope": "lab:status",
+          "permitted": true
+        },
+        {
+          "source": "A",
+          "sourceIssuer": "http://127.0.0.1:34787",
+          "inputScope": "lab:read",
+          "requestedScope": "lab:status",
+          "permitted": false
+        },
+        {
+          "source": "B",
+          "sourceIssuer": "http://127.0.0.1:40129",
+          "inputScope": "lab:status",
+          "requestedScope": "lab:read",
+          "permitted": false
+        }
+      ],
+      "providers": [
+        {
+          "label": "A",
+          "counts": {
+            "metadataFetches": 1,
+            "cimdAccepted": 4,
+            "consents": 1,
+            "exchangeEntries": 0
+          }
+        },
+        {
+          "label": "B",
+          "counts": {
+            "metadataFetches": 1,
+            "cimdAccepted": 4,
+            "consents": 1,
+            "exchangeEntries": 0
+          }
+        },
+        {
+          "label": "exchange",
+          "counts": {
+            "metadataFetches": 1,
+            "cimdAccepted": 4,
+            "consents": 0,
+            "exchangeEntries": 4
+          }
+        },
+        {
+          "label": "public-true",
+          "counts": {
+            "metadataFetches": 1,
+            "cimdAccepted": 4,
+            "consents": 1,
+            "exchangeEntries": 0
+          }
+        },
+        {
+          "label": "public-false",
+          "counts": {
+            "metadataFetches": 1,
+            "cimdAccepted": 4,
+            "consents": 1,
+            "exchangeEntries": 0
+          }
+        },
+        {
+          "label": "migration",
+          "counts": {
+            "metadataFetches": 1,
+            "cimdAccepted": 9,
+            "consents": 2,
+            "exchangeEntries": 0
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "repetitions": 3,
+    "observations": 33,
+    "signedJWTsVerified": 27,
+    "expectedScopeDenials": 6,
+    "exchangeRequests": 12,
+    "successfulExchanges": 6,
+    "publicClientCases": 6,
+    "migrationCases": 9
+  }
+}
