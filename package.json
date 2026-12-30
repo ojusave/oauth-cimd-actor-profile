@@ -1,0 +1,17 @@
+{
+  "name": "cimd-actor-experiment",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node experiment.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "jose": "6.3.1",
+    "oidc-provider": "9.16.4"
+  }
+}

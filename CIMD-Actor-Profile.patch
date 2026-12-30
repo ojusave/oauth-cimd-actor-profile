@@ -1,0 +1,42 @@
+diff --git a/draft-ietf-oauth-actor-profile.md b/draft-ietf-oauth-actor-profile.md
+index 370692a..e313869 100644
+--- a/draft-ietf-oauth-actor-profile.md
++++ b/draft-ietf-oauth-actor-profile.md
+@@ -45,6 +45,19 @@ normative:
+   RFC8693:
+   RFC9068:
+   RFC9449:
++  CIMD:
++    title: "OAuth Client ID Metadata Document"
++    author:
++     -
++        fullname: Aaron Parecki
++        organization: Okta
++     -
++        fullname: Emelia Smith
++        organization: Independent
++    date: 2026-11-02
++    seriesinfo:
++      Internet-Draft: draft-ietf-oauth-client-id-metadata-document-03
++    target: https://www.ietf.org/archive/id/draft-ietf-oauth-client-id-metadata-document-03.txt
+   OpenID.Core:
+     title: "OpenID Connect Core 1.0 incorporating errata set 2"
+     author:
+@@ -306,6 +319,8 @@ The AS MUST derive a new actor's (`act.iss`, `act.sub`) as follows.
+ *  For a JWT access token or JWT assertion grant, the pair is its `iss` and `sub`, subject to tenant scoping.
+ *  For a companion-defined source, the companion profile specifies the pair.
+ 
++For a client identified using a Client ID Metadata Document ({{CIMD}}), the AS that accepts the client identifier and validates the client metadata is considered the registering AS for the purposes of deriving the actor identifier.  The namespace rules below still apply.  This treatment does not establish a delegation basis by itself.
++
+ When an actor credential's issuer scopes `sub` by tenant, `act.sub` retains the credential's `sub`.  In that case, the AS uses validated tenant context to select a stable `act.iss` for the issuer's tenant namespace, such as a tenant-specific issuer identifier that the issuer defines.
+ 
+ A pair derived from `client_id` MUST identify one actor across all tenants the AS serves.  For a given `client_id`, the AS uses a stable client-namespace identifier as `act.iss` in either case below.
+@@ -520,6 +535,8 @@ A client assertion establishes the client as actor.  The AS validates it under {
+ *  Local policy permits that client's assertion as an actor credential.
+ {: spacing="compact"}
+ 
++For a client identified using {{CIMD}}, instead of requiring prior client registration, the AS MUST verify that the assertion's `iss` identifies the client whose metadata it accepted and validated, and that the signature verifies under a public key established from that metadata in accordance with {{CIMD}}.  The remaining checks above and the [delegation check](#delegation-check) still apply.
++
+ For one assertion serving as both `client_assertion` and `actor_token`, the AS MAY use the client authentication already performed to derive the actor.  The checks above still apply.  The AS MUST NOT reject the `actor_token` as a replay of the `client_assertion`.
+ 
+ If client authentication fails, the AS MUST reject the request with `invalid_client` ({{Section 5.2 of RFC6749}}), even if the assertion also serves as `actor_token`.  If authentication succeeds but the `actor_token` fails validation or any check above, the AS MUST reject the request with `invalid_request`.
