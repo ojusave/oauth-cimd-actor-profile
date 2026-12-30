@@ -1,0 +1,799 @@
+{
+  "library": "oidc-provider@9.16.4",
+  "jose": "6.3.1",
+  "node": "v24.24.0",
+  "scope": "local custom extension over native OAuth library; no stock token-exchange or Actor Profile implementation",
+  "runs": [
+    {
+      "repetition": 1,
+      "cases": [
+        {
+          "model": "registered",
+          "policy": true,
+          "delegation": true,
+          "mode": "same",
+          "status": 200,
+          "assertionRelationship": "same",
+          "delta": {
+            "metadataFetches": 0,
+            "acceptedCimd": 0,
+            "nativeSubjectIssued": 0,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 1,
+            "distinctVerifierCalls": 0,
+            "distinctVerifierPassed": 0,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 0,
+            "delegatedIssued": 1
+          },
+          "verified": true,
+          "tokenIssuer": "http://127.0.0.1:42789",
+          "subject": "synthetic-subject",
+          "client": "registered-fixture-client",
+          "actor": {
+            "iss": "http://127.0.0.1:42789",
+            "sub": "registered-fixture-client"
+          },
+          "scope": "lab:read"
+        },
+        {
+          "model": "registered",
+          "policy": true,
+          "delegation": true,
+          "mode": "separate",
+          "status": 200,
+          "assertionRelationship": "separate",
+          "delta": {
+            "metadataFetches": 0,
+            "acceptedCimd": 0,
+            "nativeSubjectIssued": 0,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 0,
+            "distinctVerifierCalls": 1,
+            "distinctVerifierPassed": 1,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 0,
+            "delegatedIssued": 1
+          },
+          "verified": true,
+          "tokenIssuer": "http://127.0.0.1:42789",
+          "subject": "synthetic-subject",
+          "client": "registered-fixture-client",
+          "actor": {
+            "iss": "http://127.0.0.1:42789",
+            "sub": "registered-fixture-client"
+          },
+          "scope": "lab:read",
+          "fixtureTotals": {
+            "metadataFetches": 0,
+            "acceptedCimd": 0,
+            "nativeSubjectIssued": 1,
+            "nativeAuthGrantEntry": 2,
+            "reusedAuth": 1,
+            "distinctVerifierCalls": 1,
+            "distinctVerifierPassed": 1,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 0,
+            "delegatedIssued": 2
+          }
+        },
+        {
+          "model": "cimd",
+          "policy": true,
+          "delegation": true,
+          "mode": "same",
+          "status": 200,
+          "assertionRelationship": "same",
+          "delta": {
+            "metadataFetches": 0,
+            "acceptedCimd": 1,
+            "nativeSubjectIssued": 0,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 1,
+            "distinctVerifierCalls": 0,
+            "distinctVerifierPassed": 0,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 0,
+            "delegatedIssued": 1
+          },
+          "verified": true,
+          "tokenIssuer": "http://127.0.0.1:45811",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read"
+        },
+        {
+          "model": "cimd",
+          "policy": true,
+          "delegation": true,
+          "mode": "separate",
+          "status": 200,
+          "assertionRelationship": "separate",
+          "delta": {
+            "metadataFetches": 0,
+            "acceptedCimd": 1,
+            "nativeSubjectIssued": 0,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 0,
+            "distinctVerifierCalls": 1,
+            "distinctVerifierPassed": 1,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 0,
+            "delegatedIssued": 1
+          },
+          "verified": true,
+          "tokenIssuer": "http://127.0.0.1:45811",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read"
+        },
+        {
+          "model": "cimd",
+          "policy": true,
+          "delegation": true,
+          "mode": "actor-key-control",
+          "status": 400,
+          "assertionRelationship": "separate",
+          "delta": {
+            "metadataFetches": 0,
+            "acceptedCimd": 1,
+            "nativeSubjectIssued": 0,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 0,
+            "distinctVerifierCalls": 1,
+            "distinctVerifierPassed": 0,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 0,
+            "delegatedIssued": 0
+          },
+          "error": "invalid_request",
+          "errorDescription": "separate actor assertion failed validation",
+          "accessTokenIssued": false
+        },
+        {
+          "model": "cimd",
+          "policy": true,
+          "delegation": true,
+          "mode": "authentication-control",
+          "status": 401,
+          "assertionRelationship": "same",
+          "delta": {
+            "metadataFetches": 0,
+            "acceptedCimd": 1,
+            "nativeSubjectIssued": 0,
+            "nativeAuthGrantEntry": 0,
+            "reusedAuth": 0,
+            "distinctVerifierCalls": 0,
+            "distinctVerifierPassed": 0,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 0,
+            "delegatedIssued": 0
+          },
+          "error": "invalid_client",
+          "errorDescription": "client authentication failed",
+          "accessTokenIssued": false,
+          "fixtureTotals": {
+            "metadataFetches": 1,
+            "acceptedCimd": 8,
+            "nativeSubjectIssued": 1,
+            "nativeAuthGrantEntry": 3,
+            "reusedAuth": 1,
+            "distinctVerifierCalls": 2,
+            "distinctVerifierPassed": 1,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 0,
+            "delegatedIssued": 2
+          }
+        },
+        {
+          "model": "cimd",
+          "policy": false,
+          "delegation": true,
+          "mode": "same",
+          "status": 400,
+          "assertionRelationship": "same",
+          "delta": {
+            "metadataFetches": 0,
+            "acceptedCimd": 1,
+            "nativeSubjectIssued": 0,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 1,
+            "distinctVerifierCalls": 0,
+            "distinctVerifierPassed": 0,
+            "actorPolicyRejected": 1,
+            "delegationRejected": 0,
+            "delegatedIssued": 0
+          },
+          "error": "invalid_request",
+          "errorDescription": "fixture policy does not permit this actor credential",
+          "accessTokenIssued": false,
+          "fixtureTotals": {
+            "metadataFetches": 1,
+            "acceptedCimd": 5,
+            "nativeSubjectIssued": 1,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 1,
+            "distinctVerifierCalls": 0,
+            "distinctVerifierPassed": 0,
+            "actorPolicyRejected": 1,
+            "delegationRejected": 0,
+            "delegatedIssued": 0
+          }
+        },
+        {
+          "model": "cimd",
+          "policy": true,
+          "delegation": false,
+          "mode": "same",
+          "status": 400,
+          "assertionRelationship": "same",
+          "delta": {
+            "metadataFetches": 0,
+            "acceptedCimd": 1,
+            "nativeSubjectIssued": 0,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 1,
+            "distinctVerifierCalls": 0,
+            "distinctVerifierPassed": 0,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 1,
+            "delegatedIssued": 0
+          },
+          "error": "actor_unauthorized",
+          "errorDescription": "fixture delegation policy does not authorize the relationship",
+          "accessTokenIssued": false,
+          "fixtureTotals": {
+            "metadataFetches": 1,
+            "acceptedCimd": 5,
+            "nativeSubjectIssued": 1,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 1,
+            "distinctVerifierCalls": 0,
+            "distinctVerifierPassed": 0,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 1,
+            "delegatedIssued": 0
+          }
+        }
+      ]
+    },
+    {
+      "repetition": 2,
+      "cases": [
+        {
+          "model": "registered",
+          "policy": true,
+          "delegation": true,
+          "mode": "same",
+          "status": 200,
+          "assertionRelationship": "same",
+          "delta": {
+            "metadataFetches": 0,
+            "acceptedCimd": 0,
+            "nativeSubjectIssued": 0,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 1,
+            "distinctVerifierCalls": 0,
+            "distinctVerifierPassed": 0,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 0,
+            "delegatedIssued": 1
+          },
+          "verified": true,
+          "tokenIssuer": "http://127.0.0.1:45639",
+          "subject": "synthetic-subject",
+          "client": "registered-fixture-client",
+          "actor": {
+            "iss": "http://127.0.0.1:45639",
+            "sub": "registered-fixture-client"
+          },
+          "scope": "lab:read"
+        },
+        {
+          "model": "registered",
+          "policy": true,
+          "delegation": true,
+          "mode": "separate",
+          "status": 200,
+          "assertionRelationship": "separate",
+          "delta": {
+            "metadataFetches": 0,
+            "acceptedCimd": 0,
+            "nativeSubjectIssued": 0,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 0,
+            "distinctVerifierCalls": 1,
+            "distinctVerifierPassed": 1,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 0,
+            "delegatedIssued": 1
+          },
+          "verified": true,
+          "tokenIssuer": "http://127.0.0.1:45639",
+          "subject": "synthetic-subject",
+          "client": "registered-fixture-client",
+          "actor": {
+            "iss": "http://127.0.0.1:45639",
+            "sub": "registered-fixture-client"
+          },
+          "scope": "lab:read",
+          "fixtureTotals": {
+            "metadataFetches": 0,
+            "acceptedCimd": 0,
+            "nativeSubjectIssued": 1,
+            "nativeAuthGrantEntry": 2,
+            "reusedAuth": 1,
+            "distinctVerifierCalls": 1,
+            "distinctVerifierPassed": 1,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 0,
+            "delegatedIssued": 2
+          }
+        },
+        {
+          "model": "cimd",
+          "policy": true,
+          "delegation": true,
+          "mode": "same",
+          "status": 200,
+          "assertionRelationship": "same",
+          "delta": {
+            "metadataFetches": 0,
+            "acceptedCimd": 1,
+            "nativeSubjectIssued": 0,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 1,
+            "distinctVerifierCalls": 0,
+            "distinctVerifierPassed": 0,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 0,
+            "delegatedIssued": 1
+          },
+          "verified": true,
+          "tokenIssuer": "http://127.0.0.1:35111",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read"
+        },
+        {
+          "model": "cimd",
+          "policy": true,
+          "delegation": true,
+          "mode": "separate",
+          "status": 200,
+          "assertionRelationship": "separate",
+          "delta": {
+            "metadataFetches": 0,
+            "acceptedCimd": 1,
+            "nativeSubjectIssued": 0,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 0,
+            "distinctVerifierCalls": 1,
+            "distinctVerifierPassed": 1,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 0,
+            "delegatedIssued": 1
+          },
+          "verified": true,
+          "tokenIssuer": "http://127.0.0.1:35111",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read"
+        },
+        {
+          "model": "cimd",
+          "policy": true,
+          "delegation": true,
+          "mode": "actor-key-control",
+          "status": 400,
+          "assertionRelationship": "separate",
+          "delta": {
+            "metadataFetches": 0,
+            "acceptedCimd": 1,
+            "nativeSubjectIssued": 0,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 0,
+            "distinctVerifierCalls": 1,
+            "distinctVerifierPassed": 0,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 0,
+            "delegatedIssued": 0
+          },
+          "error": "invalid_request",
+          "errorDescription": "separate actor assertion failed validation",
+          "accessTokenIssued": false
+        },
+        {
+          "model": "cimd",
+          "policy": true,
+          "delegation": true,
+          "mode": "authentication-control",
+          "status": 401,
+          "assertionRelationship": "same",
+          "delta": {
+            "metadataFetches": 0,
+            "acceptedCimd": 1,
+            "nativeSubjectIssued": 0,
+            "nativeAuthGrantEntry": 0,
+            "reusedAuth": 0,
+            "distinctVerifierCalls": 0,
+            "distinctVerifierPassed": 0,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 0,
+            "delegatedIssued": 0
+          },
+          "error": "invalid_client",
+          "errorDescription": "client authentication failed",
+          "accessTokenIssued": false,
+          "fixtureTotals": {
+            "metadataFetches": 1,
+            "acceptedCimd": 8,
+            "nativeSubjectIssued": 1,
+            "nativeAuthGrantEntry": 3,
+            "reusedAuth": 1,
+            "distinctVerifierCalls": 2,
+            "distinctVerifierPassed": 1,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 0,
+            "delegatedIssued": 2
+          }
+        },
+        {
+          "model": "cimd",
+          "policy": false,
+          "delegation": true,
+          "mode": "same",
+          "status": 400,
+          "assertionRelationship": "same",
+          "delta": {
+            "metadataFetches": 0,
+            "acceptedCimd": 1,
+            "nativeSubjectIssued": 0,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 1,
+            "distinctVerifierCalls": 0,
+            "distinctVerifierPassed": 0,
+            "actorPolicyRejected": 1,
+            "delegationRejected": 0,
+            "delegatedIssued": 0
+          },
+          "error": "invalid_request",
+          "errorDescription": "fixture policy does not permit this actor credential",
+          "accessTokenIssued": false,
+          "fixtureTotals": {
+            "metadataFetches": 1,
+            "acceptedCimd": 5,
+            "nativeSubjectIssued": 1,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 1,
+            "distinctVerifierCalls": 0,
+            "distinctVerifierPassed": 0,
+            "actorPolicyRejected": 1,
+            "delegationRejected": 0,
+            "delegatedIssued": 0
+          }
+        },
+        {
+          "model": "cimd",
+          "policy": true,
+          "delegation": false,
+          "mode": "same",
+          "status": 400,
+          "assertionRelationship": "same",
+          "delta": {
+            "metadataFetches": 0,
+            "acceptedCimd": 1,
+            "nativeSubjectIssued": 0,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 1,
+            "distinctVerifierCalls": 0,
+            "distinctVerifierPassed": 0,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 1,
+            "delegatedIssued": 0
+          },
+          "error": "actor_unauthorized",
+          "errorDescription": "fixture delegation policy does not authorize the relationship",
+          "accessTokenIssued": false,
+          "fixtureTotals": {
+            "metadataFetches": 1,
+            "acceptedCimd": 5,
+            "nativeSubjectIssued": 1,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 1,
+            "distinctVerifierCalls": 0,
+            "distinctVerifierPassed": 0,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 1,
+            "delegatedIssued": 0
+          }
+        }
+      ]
+    },
+    {
+      "repetition": 3,
+      "cases": [
+        {
+          "model": "registered",
+          "policy": true,
+          "delegation": true,
+          "mode": "same",
+          "status": 200,
+          "assertionRelationship": "same",
+          "delta": {
+            "metadataFetches": 0,
+            "acceptedCimd": 0,
+            "nativeSubjectIssued": 0,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 1,
+            "distinctVerifierCalls": 0,
+            "distinctVerifierPassed": 0,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 0,
+            "delegatedIssued": 1
+          },
+          "verified": true,
+          "tokenIssuer": "http://127.0.0.1:36525",
+          "subject": "synthetic-subject",
+          "client": "registered-fixture-client",
+          "actor": {
+            "iss": "http://127.0.0.1:36525",
+            "sub": "registered-fixture-client"
+          },
+          "scope": "lab:read"
+        },
+        {
+          "model": "registered",
+          "policy": true,
+          "delegation": true,
+          "mode": "separate",
+          "status": 200,
+          "assertionRelationship": "separate",
+          "delta": {
+            "metadataFetches": 0,
+            "acceptedCimd": 0,
+            "nativeSubjectIssued": 0,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 0,
+            "distinctVerifierCalls": 1,
+            "distinctVerifierPassed": 1,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 0,
+            "delegatedIssued": 1
+          },
+          "verified": true,
+          "tokenIssuer": "http://127.0.0.1:36525",
+          "subject": "synthetic-subject",
+          "client": "registered-fixture-client",
+          "actor": {
+            "iss": "http://127.0.0.1:36525",
+            "sub": "registered-fixture-client"
+          },
+          "scope": "lab:read",
+          "fixtureTotals": {
+            "metadataFetches": 0,
+            "acceptedCimd": 0,
+            "nativeSubjectIssued": 1,
+            "nativeAuthGrantEntry": 2,
+            "reusedAuth": 1,
+            "distinctVerifierCalls": 1,
+            "distinctVerifierPassed": 1,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 0,
+            "delegatedIssued": 2
+          }
+        },
+        {
+          "model": "cimd",
+          "policy": true,
+          "delegation": true,
+          "mode": "same",
+          "status": 200,
+          "assertionRelationship": "same",
+          "delta": {
+            "metadataFetches": 0,
+            "acceptedCimd": 1,
+            "nativeSubjectIssued": 0,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 1,
+            "distinctVerifierCalls": 0,
+            "distinctVerifierPassed": 0,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 0,
+            "delegatedIssued": 1
+          },
+          "verified": true,
+          "tokenIssuer": "http://127.0.0.1:42347",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read"
+        },
+        {
+          "model": "cimd",
+          "policy": true,
+          "delegation": true,
+          "mode": "separate",
+          "status": 200,
+          "assertionRelationship": "separate",
+          "delta": {
+            "metadataFetches": 0,
+            "acceptedCimd": 1,
+            "nativeSubjectIssued": 0,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 0,
+            "distinctVerifierCalls": 1,
+            "distinctVerifierPassed": 1,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 0,
+            "delegatedIssued": 1
+          },
+          "verified": true,
+          "tokenIssuer": "http://127.0.0.1:42347",
+          "subject": "synthetic-subject",
+          "client": "https://client.example.invalid/metadata.json",
+          "actor": {
+            "iss": "https://client.example.invalid/metadata.json",
+            "sub": "https://client.example.invalid/metadata.json"
+          },
+          "scope": "lab:read"
+        },
+        {
+          "model": "cimd",
+          "policy": true,
+          "delegation": true,
+          "mode": "actor-key-control",
+          "status": 400,
+          "assertionRelationship": "separate",
+          "delta": {
+            "metadataFetches": 0,
+            "acceptedCimd": 1,
+            "nativeSubjectIssued": 0,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 0,
+            "distinctVerifierCalls": 1,
+            "distinctVerifierPassed": 0,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 0,
+            "delegatedIssued": 0
+          },
+          "error": "invalid_request",
+          "errorDescription": "separate actor assertion failed validation",
+          "accessTokenIssued": false
+        },
+        {
+          "model": "cimd",
+          "policy": true,
+          "delegation": true,
+          "mode": "authentication-control",
+          "status": 401,
+          "assertionRelationship": "same",
+          "delta": {
+            "metadataFetches": 0,
+            "acceptedCimd": 1,
+            "nativeSubjectIssued": 0,
+            "nativeAuthGrantEntry": 0,
+            "reusedAuth": 0,
+            "distinctVerifierCalls": 0,
+            "distinctVerifierPassed": 0,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 0,
+            "delegatedIssued": 0
+          },
+          "error": "invalid_client",
+          "errorDescription": "client authentication failed",
+          "accessTokenIssued": false,
+          "fixtureTotals": {
+            "metadataFetches": 1,
+            "acceptedCimd": 8,
+            "nativeSubjectIssued": 1,
+            "nativeAuthGrantEntry": 3,
+            "reusedAuth": 1,
+            "distinctVerifierCalls": 2,
+            "distinctVerifierPassed": 1,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 0,
+            "delegatedIssued": 2
+          }
+        },
+        {
+          "model": "cimd",
+          "policy": false,
+          "delegation": true,
+          "mode": "same",
+          "status": 400,
+          "assertionRelationship": "same",
+          "delta": {
+            "metadataFetches": 0,
+            "acceptedCimd": 1,
+            "nativeSubjectIssued": 0,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 1,
+            "distinctVerifierCalls": 0,
+            "distinctVerifierPassed": 0,
+            "actorPolicyRejected": 1,
+            "delegationRejected": 0,
+            "delegatedIssued": 0
+          },
+          "error": "invalid_request",
+          "errorDescription": "fixture policy does not permit this actor credential",
+          "accessTokenIssued": false,
+          "fixtureTotals": {
+            "metadataFetches": 1,
+            "acceptedCimd": 5,
+            "nativeSubjectIssued": 1,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 1,
+            "distinctVerifierCalls": 0,
+            "distinctVerifierPassed": 0,
+            "actorPolicyRejected": 1,
+            "delegationRejected": 0,
+            "delegatedIssued": 0
+          }
+        },
+        {
+          "model": "cimd",
+          "policy": true,
+          "delegation": false,
+          "mode": "same",
+          "status": 400,
+          "assertionRelationship": "same",
+          "delta": {
+            "metadataFetches": 0,
+            "acceptedCimd": 1,
+            "nativeSubjectIssued": 0,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 1,
+            "distinctVerifierCalls": 0,
+            "distinctVerifierPassed": 0,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 1,
+            "delegatedIssued": 0
+          },
+          "error": "actor_unauthorized",
+          "errorDescription": "fixture delegation policy does not authorize the relationship",
+          "accessTokenIssued": false,
+          "fixtureTotals": {
+            "metadataFetches": 1,
+            "acceptedCimd": 5,
+            "nativeSubjectIssued": 1,
+            "nativeAuthGrantEntry": 1,
+            "reusedAuth": 1,
+            "distinctVerifierCalls": 0,
+            "distinctVerifierPassed": 0,
+            "actorPolicyRejected": 0,
+            "delegationRejected": 1,
+            "delegatedIssued": 0
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "repetitions": 3,
+    "exchangeObservations": 24,
+    "verifiedDelegatedTokens": 12,
+    "expectedRejections": 12,
+    "nativeSubjectTokens": 12,
+    "metadataBackedSuccessfulExchanges": 6
+  }
+}
